@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+.gradle/
+build/
+kotlin-js-store/
+*.hprof
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

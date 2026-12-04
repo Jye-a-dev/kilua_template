@@ -1,0 +1,49 @@
+{
+  "name": "kilua-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "type-check": "tsc --noEmit",
+    "lint:js": "eslint .",
+    "lint:kt": "node -e \"import('./scripts/env.mjs').then(({ getGradleCommand }) => import('node:child_process').then(({ spawnSync }) => { const r = spawnSync(getGradleCommand(), ['ktlintCheck', '--console=plain'], { stdio: 'inherit', shell: process.platform === 'win32' }); process.exit(r.status ?? 1); }))\"",
+    "lint": "npm run lint:js && npm run lint:kt",
+    "format:js": "prettier --write .",
+    "format:kt": "node -e \"import('./scripts/env.mjs').then(({ getGradleCommand }) => import('node:child_process').then(({ spawnSync }) => { const r = spawnSync(getGradleCommand(), ['ktlintFormat', '--console=plain'], { stdio: 'inherit', shell: process.platform === 'win32' }); process.exit(r.status ?? 1); }))\"",
+    "format": "npm run format:js && npm run format:kt",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide": "^1.0.0",
+    "tailwind-merge": "^3.3.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "@eslint/js": "^9.26.0",
+    "@tailwindcss/cli": "^4.1.0",
+    "eslint": "^9.26.0",
+    "eslint-config-prettier": "^10.1.0",
+    "globals": "^16.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,json,css,md}": [
+      "prettier --write"
+    ],
+    "*.{ts,js,mjs}": [
+      "eslint --fix"
+    ]
+  }
+}

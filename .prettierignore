@@ -1,0 +1,9 @@
+node_modules/
+build/
+.gradle/
+kotlin-js-store/
+gradle/
+*.jar
+gradlew
+gradlew.bat
+src/commonMain/resources/app.css
